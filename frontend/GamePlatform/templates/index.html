@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Game Platform — Главная</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <!-- Верхнее меню -->
+    <header class="header">
+
+        <a href="/" class="logo">GAME PLATFORM</a>
+
+        <nav class="navigation">
+            <a href="/" class="active">Главная</a>
+            <a href="/roulette">Рулетка</a>
+            <a href="#players">Игроки</a>
+            <a href="#support">Поддержка</a>
+        </nav>
+
+        <!-- Меню профиля -->
+        <div class="profile">
+
+            {{if .LoggedIn}}
+    <div style="display: flex; align-items: center; gap: 15px;">
+        <span style="color: #fbbf24;">
+            Вы вошли как: <strong>{{.Login}}</strong>
+        </span>
+
+        <form action="/logout" method="POST" style="margin: 0;">
+            <button
+    type="submit"
+    class="roulette-button"
+    style="margin: 0; padding: 10px 20px; width: auto;"
+>
+    Выйти
+</button>
+        </form>
+    </div>
+{{else}}
+    <div style="display: flex; align-items: center; gap: 15px;">
+        <a href="/login" class="back-button">Войти</a>
+        <a href="/register" class="back-button">Регистрация</a>
+    </div>
+{{end}}
+
+        </div>
+
+    </header>
+
+    <!-- Основная часть -->
+    <main class="container">
+
+        <section class="welcome">
+            <h1>Добро пожаловать!</h1>
+            <p>Твоя игровая платформа</p>
+        </section>
+
+        <!-- Игровое поле -->
+        <section class="game-panel">
+
+            <h2>Игровое поле</h2>
+
+            <div class="features">
+
+                <div class="feature">
+                    <span>🎲</span>
+                    <h3>Кубы</h3>
+                    <p>Игровые кубики</p>
+                </div>
+
+                <div class="feature">
+                    <span>🏆</span>
+                    <h3>Сабмиты</h3>
+                    <p>Игровые достижения</p>
+                </div>
+
+                <div class="feature" id="players">
+                    <span>👥</span>
+                    <h3>Игроки</h3>
+                    <p>Список участников</p>
+                </div>
+
+                <div class="feature" id="support">
+                    <span>💬</span>
+                    <h3>Поддержка</h3>
+                    <p>Помощь пользователям</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Переход к рулетке -->
+        <section class="roulette-section">
+
+            <h2>Готов испытать удачу?</h2>
+
+            <p>Попробуй выбрать случайную игру!</p>
+
+            <a href="/roulette" class="roulette-button">
+                🎰 Открыть рулетку
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Game Platform © 2026
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+
+</body>
+</html>

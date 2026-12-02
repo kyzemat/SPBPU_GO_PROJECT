@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Game Platform — Рулетка</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <a href="/" class="logo">GAME PLATFORM</a>
+
+        <nav class="navigation">
+            <a href="/">Главная</a>
+            <a href="/roulette" class="active">Рулетка</a>
+        </nav>
+
+        <a href="/" class="back-button">
+            ← На главную
+        </a>
+
+        {{if .LoggedIn}}
+    <div style="display: flex; align-items: center; gap: 15px;">
+        <span style="color: #fbbf24;">
+            Вы вошли как: <strong>{{.Login}}</strong>
+        </span>
+
+        <form action="/logout" method="POST" style="margin: 0;">
+            <button
+    type="submit"
+    class="roulette-button"
+    style="margin: 0; padding: 10px 20px; width: auto;"
+>
+    Выйти
+</button>
+        </form>
+    </div>
+{{else}}
+    <div style="display: flex; align-items: center; gap: 15px;">
+        <a href="/login" class="back-button">Войти</a>
+        <a href="/register" class="back-button">Регистрация</a>
+    </div>
+{{end}}
+
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h1>🎰 Игровая рулетка</h1>
+            <p>Выбери случайную игру и попробуй что-нибудь новое!</p>
+        </section>
+
+        <section class="roulette-panel">
+
+            <h2>Твоя следующая игра</h2>
+
+            <div class="roulette-circle" id="rouletteCircle">
+                🎲
+            </div>
+
+            <p id="result">
+                Нажми кнопку, чтобы начать!
+            </p>
+
+            <button class="roulette-button" id="spinButton">
+                Крутить рулетку
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Game Platform © 2026
+    </footer>
+
+    <script src="/static/js/roulette.js"></script>
+
+</body>
+</html>
