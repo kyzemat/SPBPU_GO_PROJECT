@@ -1,0 +1,412 @@
+
+/* =========================
+   ОСНОВНЫЕ НАСТРОЙКИ
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #111827;
+    color: #f9fafb;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+
+/* =========================
+   ВЕРХНЕЕ МЕНЮ
+========================= */
+
+.header {
+    background: #1f2937;
+    min-height: 75px;
+    padding: 15px 5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.navigation {
+    display: flex;
+    gap: 25px;
+}
+
+.navigation a,
+.back-button {
+    color: #d1d5db;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.navigation a:hover,
+.back-button:hover {
+    color: #60a5fa;
+}
+
+.navigation a.active {
+    color: #60a5fa;
+}
+
+
+/* =========================
+   ПРОФИЛЬ
+========================= */
+
+.profile {
+    position: relative;
+}
+
+.profile-button {
+    background: #374151;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.profile-button:hover {
+    background: #4b5563;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 45px;
+    right: 0;
+    min-width: 160px;
+    background: #374151;
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.dropdown.show {
+    display: block;
+}
+
+.dropdown a {
+    display: block;
+    padding: 12px;
+    color: white;
+    text-decoration: none;
+}
+
+.dropdown a:hover {
+    background: #4b5563;
+}
+
+
+/* =========================
+   ОСНОВНОЙ КОНТЕНТ
+========================= */
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 50px 20px;
+}
+
+.welcome {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.welcome h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.welcome p {
+    color: #9ca3af;
+}
+
+
+/* =========================
+   ИГРОВОЕ ПОЛЕ
+========================= */
+
+.game-panel {
+    background: #1f2937;
+    border-radius: 15px;
+    padding: 35px;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.game-panel h2 {
+    margin-bottom: 25px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.feature {
+    background: #374151;
+    padding: 25px 10px;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+    background: #4b5563;
+}
+
+.feature span {
+    font-size: 35px;
+}
+
+.feature h3 {
+    margin: 12px 0;
+}
+
+.feature p {
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+
+/* =========================
+   КНОПКА РУЛЕТКИ
+========================= */
+
+.roulette-section {
+    text-align: center;
+    padding: 30px;
+}
+
+.roulette-section h2 {
+    margin-bottom: 12px;
+}
+
+.roulette-section p {
+    color: #9ca3af;
+    margin-bottom: 25px;
+}
+
+.roulette-button {
+    display: inline-block;
+    background: #e5a323;
+    color: #111827;
+    padding: 16px 30px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.roulette-button:hover {
+    background: #fbbf24;
+    transform: scale(1.03);
+}
+
+
+/* =========================
+   СТРАНИЦА РУЛЕТКИ
+========================= */
+
+.roulette-panel {
+    background: #1f2937;
+    border-radius: 15px;
+    padding: 35px;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.roulette-circle {
+    width: 150px;
+    height: 150px;
+    margin: 30px auto;
+
+    background: #374151;
+    border: 5px solid #e5a323;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 65px;
+}
+
+#result {
+    margin: 20px 0;
+    color: #fbbf24;
+    font-size: 20px;
+}
+
+
+/* =========================
+   ПОДВАЛ
+========================= */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #6b7280;
+}
+
+
+/* =========================
+   МОБИЛЬНАЯ ВЕРСИЯ
+========================= */
+
+@media (max-width: 700px) {
+
+    .header {
+        flex-wrap: wrap;
+    }
+
+    .navigation {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .welcome h1 {
+        font-size: 28px;
+    }
+
+}
+
+
+/* ===== AUTH PAGES ===== */
+
+.auth-page {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 40px;
+    background: rgba(25, 27, 42, 0.92);
+    border: 1px solid rgba(130, 100, 255, 0.25);
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
+    text-align: center;
+    backdrop-filter: blur(15px);
+}
+
+.auth-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.auth-card h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.auth-subtitle {
+    color: #a3a3b5;
+    margin-bottom: 30px;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    text-align: left;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: #d8d8e8;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid #383950;
+    outline: none;
+    background: #171827;
+    color: #ffffff;
+    font-size: 15px;
+    transition: 0.25s;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    border-color: #8865ff;
+    box-shadow: 0 0 12px rgba(136, 101, 255, 0.2);
+}
+
+.form-group input::placeholder {
+    color: #707187;
+}
+
+.auth-submit {
+    width: 100%;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.auth-footer {
+    margin-top: 25px;
+    color: #a3a3b5;
+    font-size: 14px;
+}
+
+.auth-footer a,
+.back-link {
+    color: #a58aff;
+    text-decoration: none;
+}
+
+.auth-footer a:hover,
+.back-link:hover {
+    color: #c2b0ff;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+@media (max-width: 500px) {
+    .auth-card {
+        padding: 28px 20px;
+    }
+
+    .auth-card h1 {
+        font-size: 24px;
+    }
+}

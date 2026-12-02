@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход | GamePlatform</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="/" class="logo">GamePlatform</a>
+
+        <nav class="navigation">
+            <a href="/">Главная</a>
+            <a href="/roulette">Рулетка</a>
+        </nav>
+
+        <a href="/register" class="back-button">Регистрация</a>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h1>С возвращением!</h1>
+            <p>Войди в свой аккаунт, чтобы продолжить игру.</p>
+        </section>
+
+        <section class="game-panel" style="max-width: 500px; margin: 0 auto;">
+
+            <h2>Авторизация</h2>
+
+            <form action="/login" method="POST"
+                  style="display: flex; flex-direction: column; gap: 18px; text-align: left;">
+
+                <div>
+                    <label for="login">Логин</label>
+                    <input
+                        type="text"
+                        id="login"
+                        name="login"
+                        maxlength="100"
+                        placeholder="Твой логин"
+                        required
+                        style="width: 100%; padding: 14px; margin-top: 8px; background: #111827; color: white; border: 1px solid #4b5563; border-radius: 8px;"
+                    >
+                </div>
+
+                <div>
+                    <label for="password">Пароль</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Твой пароль"
+                        required
+                        style="width: 100%; padding: 14px; margin-top: 8px; background: #111827; color: white; border: 1px solid #4b5563; border-radius: 8px;"
+                    >
+                </div>
+
+                <button type="submit" class="roulette-button"
+                        style="width: 100%; margin-top: 10px;">
+                    Войти
+                </button>
+
+            </form>
+
+            <p style="margin-top: 25px; color: #9ca3af;">
+                Ещё нет аккаунта?
+                <a href="/register" style="color: #fbbf24; text-decoration: none;">
+                    Зарегистрироваться
+                </a>
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        GamePlatform © 2026
+    </footer>
+
+</body>
+</html>
