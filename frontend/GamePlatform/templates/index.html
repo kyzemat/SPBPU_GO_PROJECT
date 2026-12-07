@@ -5,17 +5,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Game Platform — Главная</title>
-
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
 
 <body>
 
-    <!-- Верхнее меню -->
     <header class="header">
-
         <a href="/" class="logo">GAME PLATFORM</a>
 
         <nav class="navigation">
@@ -25,37 +21,26 @@
             <a href="#support">Поддержка</a>
         </nav>
 
-        <!-- Меню профиля -->
         <div class="profile">
-
             {{if .LoggedIn}}
-    <div style="display: flex; align-items: center; gap: 15px;">
-        <span style="color: #fbbf24;">
-            Вы вошли как: <strong>{{.Login}}</strong>
-        </span>
+            <div class="profile-info">
+                <span>Вы вошли как: <strong>{{.Login}}</strong></span>
 
-        <form action="/logout" method="POST" style="margin: 0;">
-            <button
-    type="submit"
-    class="roulette-button"
-    style="margin: 0; padding: 10px 20px; width: auto;"
->
-    Выйти
-</button>
-        </form>
-    </div>
-{{else}}
-    <div style="display: flex; align-items: center; gap: 15px;">
-        <a href="/login" class="back-button">Войти</a>
-        <a href="/register" class="back-button">Регистрация</a>
-    </div>
-{{end}}
-
+                <form action="/logout" method="POST" style="margin: 0;">
+                    <button type="submit" class="roulette-button logout-button">
+                        Выйти
+                    </button>
+                </form>
+            </div>
+            {{else}}
+            <div class="profile-info">
+                <a href="/login" class="back-button">Войти</a>
+                <a href="/register" class="back-button">Регистрация</a>
+            </div>
+            {{end}}
         </div>
-
     </header>
 
-    <!-- Основная часть -->
     <main class="container">
 
         <section class="welcome">
@@ -64,51 +49,185 @@
         </section>
 
         <!-- Игровое поле -->
-        <section class="game-panel">
-
+        <section class="game-panel board-panel">
             <h2>Игровое поле</h2>
+            <p class="board-description">
+                Перемещайся по игровому кругу и открывай новые жанры
+            </p>
 
-            <div class="features">
+            
+<div class="game-board">
 
-                <div class="feature">
-                    <span>🎲</span>
-                    <h3>Кубы</h3>
-                    <p>Игровые кубики</p>
-                </div>
+    <!-- Верхняя сторона -->
+    <div class="board-point point-1 {{if and $.LoggedIn (eq $.PlayerPosition 1)}}current-point{{end}}">
+        <span class="point-number">1</span>
+        <strong>{{index $.MapGenres 0}}</strong>
+        {{if and $.LoggedIn (eq $.PlayerPosition 1)}}
+        <span class="player-token">Вы</span>
+        {{end}}
+    </div>
 
-                <div class="feature">
-                    <span>🏆</span>
-                    <h3>Сабмиты</h3>
-                    <p>Игровые достижения</p>
-                </div>
+    <div class="board-point point-2 {{if and $.LoggedIn (eq $.PlayerPosition 2)}}current-point{{end}}">
+        <span class="point-number">2</span>
+        <strong>{{index $.MapGenres 1}}</strong>
+        {{if and $.LoggedIn (eq $.PlayerPosition 2)}}
+        <span class="player-token">Вы</span>
+        {{end}}
+    </div>
 
-                <div class="feature" id="players">
-                    <span>👥</span>
-                    <h3>Игроки</h3>
-                    <p>Список участников</p>
-                </div>
+    <div class="board-point point-3 {{if and $.LoggedIn (eq $.PlayerPosition 3)}}current-point{{end}}">
+        <span class="point-number">3</span>
+        <strong>{{index $.MapGenres 2}}</strong>
+        {{if and $.LoggedIn (eq $.PlayerPosition 3)}}
+        <span class="player-token">Вы</span>
+        {{end}}
+    </div>
 
-                <div class="feature" id="support">
-                    <span>💬</span>
-                    <h3>Поддержка</h3>
-                    <p>Помощь пользователям</p>
-                </div>
+    <div class="board-point point-4 {{if and $.LoggedIn (eq $.PlayerPosition 4)}}current-point{{end}}">
+        <span class="point-number">4</span>
+        <strong>{{index $.MapGenres 3}}</strong>
+        {{if and $.LoggedIn (eq $.PlayerPosition 4)}}
+        <span class="player-token">Вы</span>
+        {{end}}
+    </div>
 
-            </div>
+    <!-- Правая сторона -->
+    <div class="board-point point-5 {{if and $.LoggedIn (eq $.PlayerPosition 5)}}current-point{{end}}">
+        <span class="point-number">5</span>
+        <strong>{{index $.MapGenres 4}}</strong>
+        {{if and $.LoggedIn (eq $.PlayerPosition 5)}}
+        <span class="player-token">Вы</span>
+        {{end}}
+    </div>
+
+    <!-- Нижняя сторона -->
+    <div class="board-point point-6 {{if and $.LoggedIn (eq $.PlayerPosition 6)}}current-point{{end}}">
+        <span class="point-number">6</span>
+        <strong>{{index $.MapGenres 5}}</strong>
+        {{if and $.LoggedIn (eq $.PlayerPosition 6)}}
+        <span class="player-token">Вы</span>
+        {{end}}
+    </div>
+
+    <div class="board-point point-7 {{if and $.LoggedIn (eq $.PlayerPosition 7)}}current-point{{end}}">
+        <span class="point-number">7</span>
+        <strong>{{index $.MapGenres 6}}</strong>
+        {{if and $.LoggedIn (eq $.PlayerPosition 7)}}
+        <span class="player-token">Вы</span>
+        {{end}}
+    </div>
+
+    <div class="board-point point-8 {{if and $.LoggedIn (eq $.PlayerPosition 8)}}current-point{{end}}">
+        <span class="point-number">8</span>
+        <strong>{{index $.MapGenres 7}}</strong>
+        {{if and $.LoggedIn (eq $.PlayerPosition 8)}}
+        <span class="player-token">Вы</span>
+        {{end}}
+    </div>
+
+    <div class="board-point point-9 {{if and $.LoggedIn (eq $.PlayerPosition 9)}}current-point{{end}}">
+        <span class="point-number">9</span>
+        <strong>{{index $.MapGenres 8}}</strong>
+        {{if and $.LoggedIn (eq $.PlayerPosition 9)}}
+        <span class="player-token">Вы</span>
+        {{end}}
+    </div>
+
+    <!-- Левая сторона -->
+    <div class="board-point point-10 {{if and $.LoggedIn (eq $.PlayerPosition 10)}}current-point{{end}}">
+        <span class="point-number">10</span>
+        <strong>{{index $.MapGenres 9}}</strong>
+        {{if and $.LoggedIn (eq $.PlayerPosition 10)}}
+        <span class="player-token">Вы</span>
+        {{end}}
+    </div>
+
+    <!-- Центр поля -->
+    <div class="board-center">
+        <span class="board-center-icon">🎮</span>
+        <strong>GAME PLATFORM</strong>
+
+        {{if .LoggedIn}}
+        <span>Ваша точка: {{.PlayerPosition}}</span>
+        {{else}}
+        <span>Войди, чтобы начать игру</span>
+        {{end}}
+    </div>
+
+</div>
 
         </section>
 
-        <!-- Переход к рулетке -->
-        <section class="roulette-section">
+        <!-- Управление под игровым полем -->
+        <section class="below-board">
 
-            <h2>Готов испытать удачу?</h2>
+            <!-- Кубик слева -->
+            <div class="dice-panel">
+                <h3>Твой бросок</h3>
 
-            <p>Попробуй выбрать случайную игру!</p>
+                <div class="dice" id="dice">
+                    {{if .RollResult}}
+                    {{.RollResult}}
+                    {{else}}
+                    🎲
+                    {{end}}
+                </div>
 
-            <a href="/roulette" class="roulette-button">
-                🎰 Открыть рулетку
-            </a>
+                {{if .LoggedIn}}
+                    {{if .MustSpin}}
+                    <p class="dice-status">
+                        Сначала прокрути рулетку!
+                    </p>
+                    <button class="roulette-button dice-button" disabled>
+                        Бросок недоступен
+                    </button>
+                    {{else}}
+                    <p class="dice-status" id="diceStatus">
+                        Готов к броску?
+                    </p>
+                    <form action="/roll" method="POST" id="rollForm">
+                        <button type="submit" class="roulette-button dice-button" id="rollButton">
+                            🎲 Бросить кубик
+                        </button>
+                    </form>
+                    {{end}}
+                {{else}}
+                <p class="dice-status">Войди в аккаунт, чтобы бросить кубик</p>
+                <a href="/login" class="roulette-button dice-button">
+                    Войти
+                </a>
+                {{end}}
+            </div>
 
+            <!-- Остальные карточки справа -->
+            <div class="below-board-content">
+
+                <div class="features">
+
+                    <div class="feature" id="players">
+                        <span>👥</span>
+                        <h3>Игроки</h3>
+                        <p>Список участников</p>
+                    </div>
+
+                    <div class="feature" id="support">
+                        <span>💬</span>
+                        <h3>Поддержка</h3>
+                        <p>Помощь пользователям</p>
+                    </div>
+
+                </div>
+
+                <section class="roulette-section">
+                    <h2>Готов испытать удачу?</h2>
+                    <p>Попробуй выбрать случайную игру!</p>
+
+                    <a href="/roulette" class="roulette-button">
+                        🎰 Открыть рулетку
+                    </a>
+                </section>
+
+            </div>
         </section>
 
     </main>
@@ -116,6 +235,37 @@
     <footer>
         Game Platform © 2026
     </footer>
+
+    <script>
+        const rollForm = document.getElementById("rollForm");
+
+        if (rollForm) {
+            rollForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+
+                const dice = document.getElementById("dice");
+                const button = document.getElementById("rollButton");
+                const status = document.getElementById("diceStatus");
+
+                button.disabled = true;
+                button.textContent = "Кубик брошен...";
+                status.textContent = "Бросаем кубик!";
+
+                const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+                let counter = 0;
+
+                const animation = setInterval(function () {
+                    dice.textContent = faces[Math.floor(Math.random() * 6)];
+                    counter++;
+
+                    if (counter >= 10) {
+                        clearInterval(animation);
+                        rollForm.submit();
+                    }
+                }, 80);
+            });
+        }
+    </script>
 
     <script src="/static/js/main.js"></script>
 
