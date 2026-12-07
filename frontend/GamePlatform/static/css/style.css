@@ -16,7 +16,6 @@ body {
     min-height: 100vh;
 }
 
-
 /* =========================
    ВЕРХНЕЕ МЕНЮ
 ========================= */
@@ -25,7 +24,6 @@ body {
     background: #1f2937;
     min-height: 75px;
     padding: 15px 5%;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -60,7 +58,6 @@ body {
     color: #60a5fa;
 }
 
-
 /* =========================
    ПРОФИЛЬ
 ========================= */
@@ -82,47 +79,35 @@ body {
     background: #4b5563;
 }
 
-.dropdown {
-    display: none;
-    position: absolute;
-    top: 45px;
-    right: 0;
-    min-width: 160px;
-    background: #374151;
-    border-radius: 8px;
-    overflow: hidden;
-    z-index: 10;
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
 
-.dropdown.show {
-    display: block;
+.profile-info > span {
+    color: #fbbf24;
 }
 
-.dropdown a {
-    display: block;
-    padding: 12px;
-    color: white;
-    text-decoration: none;
+.logout-button {
+    margin: 0;
+    padding: 10px 20px;
+    width: auto;
 }
-
-.dropdown a:hover {
-    background: #4b5563;
-}
-
 
 /* =========================
    ОСНОВНОЙ КОНТЕНТ
 ========================= */
 
 .container {
-    max-width: 1100px;
+    max-width: 1200px;
     margin: auto;
     padding: 50px 20px;
 }
 
 .welcome {
     text-align: center;
-    margin-bottom: 45px;
+    margin-bottom: 40px;
 }
 
 .welcome h1 {
@@ -134,9 +119,8 @@ body {
     color: #9ca3af;
 }
 
-
 /* =========================
-   ИГРОВОЕ ПОЛЕ
+   ОБЩАЯ ПАНЕЛЬ ИГРОВОГО ПОЛЯ
 ========================= */
 
 .game-panel {
@@ -144,16 +128,288 @@ body {
     border-radius: 15px;
     padding: 35px;
     text-align: center;
-    margin-bottom: 35px;
+    margin-bottom: 30px;
 }
 
 .game-panel h2 {
     margin-bottom: 25px;
 }
 
-.features {
+.board-panel {
+    padding: 35px 25px 45px;
+}
+
+.board-description {
+    color: #9ca3af;
+    margin-top: -12px;
+    margin-bottom: 30px;
+}
+
+/* =========================
+   ИГРОВОЕ ПОЛЕ — 10 ТОЧЕК
+========================= */
+
+.game-board {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    min-height: 520px;
+    margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(125px, 1fr));
+    gap: 16px;
+    padding: 22px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #263449 0%,
+            #182334 65%,
+            #111827 100%
+        );
+
+    border: 2px solid #4b5563;
+    border-radius: 20px;
+
+    box-shadow:
+        inset 0 0 35px rgba(0, 0, 0, 0.35),
+        0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Карточки точек */
+
+.board-point {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+
+    min-width: 0;
+    padding: 10px 5px;
+
+    background: #374151;
+    border: 2px solid #4b5563;
+    border-radius: 13px;
+
+    color: #f9fafb;
+    transition: 0.2s;
+}
+
+.board-point strong {
+    font-size: 14px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.board-point:hover {
+    background: #4b5563;
+    transform: translateY(-3px);
+}
+
+.point-number {
+    color: #fbbf24;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Расположение точек */
+
+/* Верхняя сторона */
+.point-1 {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.point-2 {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.point-3 {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+.point-4 {
+    grid-column: 4;
+    grid-row: 1;
+}
+
+/* Правая сторона */
+.point-5 {
+    grid-column: 4;
+    grid-row: 2;
+}
+
+/* Нижняя сторона */
+.point-6 {
+    grid-column: 4;
+    grid-row: 3;
+}
+
+.point-7 {
+    grid-column: 3;
+    grid-row: 3;
+}
+
+.point-8 {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+.point-9 {
+    grid-column: 1;
+    grid-row: 3;
+}
+
+/* Левая сторона */
+.point-10 {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+/* Текущая позиция игрока */
+
+.current-point {
+    background: linear-gradient(145deg, #fbbf24, #d18b12);
+    border-color: #fff0b3;
+    color: #111827;
+
+    box-shadow:
+        0 0 22px rgba(251, 191, 36, 0.45);
+}
+
+.current-point .point-number {
+    color: #111827;
+}
+
+.player-token {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #111827;
+    color: #fbbf24;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Центр поля */
+
+.board-center {
+    grid-column: 2 / 4;
+    grid-row: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    color: #f9fafb;
+    text-align: center;
+}
+
+.board-center-icon {
+    font-size: 42px;
+}
+
+.board-center strong {
+    color: #fbbf24;
+    letter-spacing: 2px;
+    font-size: 17px;
+}
+
+.board-center span:last-child {
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+/* =========================
+   УПРАВЛЕНИЕ ПОД ПОЛЕМ
+========================= */
+
+.below-board {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 25px;
+    align-items: stretch;
+    margin-bottom: 35px;
+}
+
+/* Панель кубика */
+
+.dice-panel {
+    background: #1f2937;
+    border: 1px solid #374151;
+    border-radius: 15px;
+    padding: 25px 15px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.dice-panel h3 {
+    margin-bottom: 20px;
+}
+
+/* Сам кубик */
+
+.dice {
+    width: 105px;
+    height: 105px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #374151;
+    border: 3px solid #e5a323;
+    border-radius: 18px;
+
+    color: #fbbf24;
+    font-size: 55px;
+    font-weight: bold;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.dice-status {
+    min-height: 36px;
+    margin: 18px 0 12px;
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+.dice-button {
+    width: 100%;
+    padding: 13px 10px;
+    font-size: 14px;
+}
+
+.dice-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Остальные карточки */
+
+.below-board-content {
+    min-width: 0;
+}
+
+.below-board-content .features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 15px;
 }
 
@@ -162,6 +418,7 @@ body {
     padding: 25px 10px;
     border-radius: 12px;
     transition: 0.2s;
+    text-align: center;
 }
 
 .feature:hover {
@@ -182,7 +439,6 @@ body {
     font-size: 13px;
 }
 
-
 /* =========================
    КНОПКА РУЛЕТКИ
 ========================= */
@@ -190,6 +446,13 @@ body {
 .roulette-section {
     text-align: center;
     padding: 30px;
+}
+
+.below-board-content .roulette-section {
+    margin-top: 15px;
+    padding: 25px 15px;
+    background: #1f2937;
+    border-radius: 15px;
 }
 
 .roulette-section h2 {
@@ -206,12 +469,15 @@ body {
     background: #e5a323;
     color: #111827;
     padding: 16px 30px;
+
     border: none;
     border-radius: 10px;
+
     font-size: 16px;
     font-weight: bold;
     text-decoration: none;
     cursor: pointer;
+
     transition: 0.2s;
 }
 
@@ -219,7 +485,6 @@ body {
     background: #fbbf24;
     transform: scale(1.03);
 }
-
 
 /* =========================
    СТРАНИЦА РУЛЕТКИ
@@ -250,11 +515,17 @@ body {
 }
 
 #result {
-    margin: 20px 0;
+    min-height: 30px;
+    margin: 22px 0;
     color: #fbbf24;
     font-size: 20px;
+    font-weight: bold;
 }
 
+#spinButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
 
 /* =========================
    ПОДВАЛ
@@ -266,36 +537,9 @@ footer {
     color: #6b7280;
 }
 
-
 /* =========================
-   МОБИЛЬНАЯ ВЕРСИЯ
+   СТРАНИЦЫ АВТОРИЗАЦИИ
 ========================= */
-
-@media (max-width: 700px) {
-
-    .header {
-        flex-wrap: wrap;
-    }
-
-    .navigation {
-        order: 3;
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-    }
-
-    .features {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .welcome h1 {
-        font-size: 28px;
-    }
-
-}
-
-
-/* ===== AUTH PAGES ===== */
 
 .auth-page {
     min-height: calc(100vh - 80px);
@@ -309,10 +553,13 @@ footer {
     width: 100%;
     max-width: 460px;
     padding: 40px;
+
     background: rgba(25, 27, 42, 0.92);
     border: 1px solid rgba(130, 100, 255, 0.25);
     border-radius: 20px;
+
     box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
+
     text-align: center;
     backdrop-filter: blur(15px);
 }
@@ -353,11 +600,14 @@ footer {
 .form-group input {
     width: 100%;
     padding: 14px 16px;
+
     border-radius: 10px;
     border: 1px solid #383950;
     outline: none;
+
     background: #171827;
     color: #ffffff;
+
     font-size: 15px;
     transition: 0.25s;
     box-sizing: border-box;
@@ -401,7 +651,231 @@ footer {
     font-size: 13px;
 }
 
+/* =========================
+   SLOT MACHINE
+========================= */
+
+.slot-machine {
+    width: 100%;
+    max-width: 760px;
+    margin: 35px auto;
+    padding: 18px;
+
+    background: linear-gradient(145deg, #273449, #111827);
+    border: 2px solid #e5a323;
+    border-radius: 18px;
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.4),
+        inset 0 0 15px rgba(255, 255, 255, 0.04);
+
+    overflow: hidden;
+}
+
+.slot-top,
+.slot-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: #9ca3af;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.slot-top {
+    margin-bottom: 15px;
+}
+
+.slot-bottom {
+    margin-top: 15px;
+}
+
+.slot-light {
+    color: #fbbf24;
+}
+
+.slot-window {
+    position: relative;
+    width: 100%;
+    height: 145px;
+
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+
+    background: #080e19;
+    border: 2px solid #4b5563;
+    border-radius: 12px;
+
+    box-shadow:
+        inset 0 0 25px rgba(0, 0, 0, 0.8),
+        0 0 12px rgba(229, 163, 35, 0.12);
+}
+
+.slot-track {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 100%;
+
+    padding-left: calc(50% - 120px);
+    padding-right: calc(50% - 120px);
+
+    transform: translateX(0);
+    transition: transform 5.5s cubic-bezier(0.12, 0.75, 0.12, 1);
+    will-change: transform;
+}
+
+.slot-item {
+    flex: 0 0 240px;
+    height: 105px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 12px;
+
+    background: linear-gradient(145deg, #263449, #1f2937);
+    border: 1px solid #4b5563;
+    border-radius: 10px;
+
+    color: #f9fafb;
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+
+    overflow-wrap: anywhere;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.slot-center {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+
+    width: 240px;
+    transform: translateX(-50%);
+
+    border-left: 2px solid #fbbf24;
+    border-right: 2px solid #fbbf24;
+
+    background: rgba(229, 163, 35, 0.06);
+    pointer-events: none;
+
+    box-shadow: 0 0 15px rgba(229, 163, 35, 0.12);
+}
+
+/* =========================
+   АДАПТАЦИЯ ПОД ПЛАНШЕТЫ
+========================= */
+
+@media (max-width: 900px) {
+
+    .header {
+        flex-wrap: wrap;
+    }
+
+    .navigation {
+        gap: 15px;
+    }
+
+    .game-board {
+        min-height: 450px;
+        grid-template-rows: repeat(3, minmax(110px, 1fr));
+        gap: 10px;
+    }
+
+}
+
+/* =========================
+   АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ
+========================= */
+
+@media (max-width: 700px) {
+
+    .header {
+        flex-wrap: wrap;
+    }
+
+    .navigation {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .welcome h1 {
+        font-size: 28px;
+    }
+
+    .below-board {
+        grid-template-columns: 1fr;
+    }
+
+    .dice-panel {
+        padding: 22px;
+    }
+
+    .game-board {
+        min-height: 400px;
+        grid-template-rows: repeat(3, minmax(100px, 1fr));
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .board-point {
+        padding: 5px 2px;
+    }
+
+    .board-point strong {
+        font-size: 11px;
+    }
+
+    .below-board-content .features {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .slot-machine {
+        padding: 10px;
+    }
+
+    .slot-window {
+        height: 115px;
+    }
+
+    .slot-item {
+        flex-basis: 200px;
+        height: 85px;
+        font-size: 14px;
+    }
+
+    .slot-track {
+        padding-left: calc(50% - 100px);
+        padding-right: calc(50% - 100px);
+    }
+
+    .slot-center {
+        width: 200px;
+    }
+
+    .slot-top,
+    .slot-bottom {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    #result {
+        font-size: 17px;
+    }
+
+}
+
 @media (max-width: 500px) {
+
     .auth-card {
         padding: 28px 20px;
     }
@@ -409,4 +883,32 @@ footer {
     .auth-card h1 {
         font-size: 24px;
     }
+
+}
+
+@media (max-width: 420px) {
+
+    .game-board {
+        min-height: 340px;
+        grid-template-rows: repeat(3, minmax(90px, 1fr));
+        gap: 5px;
+        padding: 7px;
+    }
+
+    .board-point strong {
+        font-size: 9px;
+    }
+
+    .board-center strong {
+        font-size: 12px;
+    }
+
+    .board-center-icon {
+        font-size: 30px;
+    }
+
+    .profile-info {
+        flex-wrap: wrap;
+    }
+
 }

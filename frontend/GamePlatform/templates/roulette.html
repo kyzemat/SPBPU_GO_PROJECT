@@ -58,21 +58,73 @@
             <p>Выбери случайную игру и попробуй что-нибудь новое!</p>
         </section>
 
+        <div id="gamesData" hidden>
+    {{range .Games}}
+        <span class="game-name">{{.}}</span>
+    {{end}}
+</div>
+
         <section class="roulette-panel">
 
             <h2>Твоя следующая игра</h2>
 
-            <div class="roulette-circle" id="rouletteCircle">
-                🎲
-            </div>
+            <div class="slot-machine">
+
+    <div class="slot-top">
+        <span>GAME PLATFORM</span>
+        <span class="slot-light">● LIVE</span>
+    </div>
+
+    <div class="slot-window">
+        <div class="slot-track" id="slotTrack"></div>
+        <div class="slot-center"></div>
+    </div>
+
+    <div class="slot-bottom">
+        <span>ИГРОВОЙ БАРАБАН</span>
+        <span>GOOD LUCK!</span>
+    </div>
+
+</div>
 
             <p id="result">
                 Нажми кнопку, чтобы начать!
             </p>
 
-            <button class="roulette-button" id="spinButton">
-                Крутить рулетку
-            </button>
+            {{if .LoggedIn}}
+    {{if .MustSpin}}
+        <p style="color: #fbbf24;">
+            Текущий жанр: <strong>{{.PlayerGenre}}</strong>
+        </p>
+
+        <button class="roulette-button" id="spinButton">
+            🎰 Крутить рулетку
+        </button>
+    {{else}}
+        <p style="color: #9ca3af; margin-top: 20px;">
+            Сначала брось кубик на игровом поле!
+        </p>
+
+        <a href="/" class="roulette-button"
+           style="display: inline-block; text-decoration: none;">
+            Вернуться на игровое поле
+        </a>
+    {{end}}
+{{else}}
+    <p style="color: #9ca3af; margin-top: 20px;">
+        Чтобы воспользоваться рулеткой, необходимо войти в аккаунт.
+    </p>
+
+    <a href="/login" class="roulette-button"
+       style="display: inline-block; text-decoration: none; margin-top: 10px;">
+        Войти в аккаунт
+    </a>
+
+    <a href="/register" class="back-button"
+       style="display: inline-block; margin-left: 10px;">
+        Регистрация
+    </a>
+{{end}}
 
         </section>
 

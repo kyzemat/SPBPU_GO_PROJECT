@@ -1,0 +1,49 @@
+RPG|The Witcher 3
+RPG|The Elder Scrolls V: Skyrim
+RPG|Baldur's Gate 3
+RPG|Cyberpunk 2077
+
+FPS|Counter-Strike 2
+FPS|DOOM Eternal
+FPS|VALORANT
+FPS|Titanfall 2
+
+Strategy|Dota 2
+Strategy|Civilization VI
+Strategy|Age of Empires IV
+Strategy|StarCraft II
+
+Adventure|GTA V
+Adventure|Uncharted 4
+Adventure|Shadow of the Tomb Raider
+Adventure|Life is Strange
+
+Horror|Resident Evil 2
+Horror|Outlast
+Horror|Amnesia: The Dark Descent
+Horror|SOMA
+
+Survival|Minecraft
+Survival|Terraria
+Survival|Subnautica
+Survival|Valheim
+
+Racing|Forza Horizon 5
+Racing|Need for Speed Heat
+Racing|Assetto Corsa
+Racing|DiRT Rally 2.0
+
+Simulation|Stardew Valley
+Simulation|The Sims 4
+Simulation|Euro Truck Simulator 2
+Simulation|Planet Zoo
+
+Puzzle|Portal 2
+Puzzle|The Witness
+Puzzle|Baba Is You
+Puzzle|The Talos Principle 2
+
+Stealth|HITMAN World of Assassination
+Stealth|Metal Gear Solid V
+Stealth|Splinter Cell: Blacklist
+Stealth|Dishonored 2
