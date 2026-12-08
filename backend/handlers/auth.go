@@ -12,7 +12,7 @@ import (
 )
 
 var authTemplates = template.Must(
-	template.ParseGlob("templates/*.html"),
+	template.ParseGlob("../frontend/html/*.html"),
 )
 
 func RegisterHandler(w http.ResponseWriter, r *http.Request) {

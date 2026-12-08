@@ -1,14 +1,16 @@
 
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Вход | GamePlatform</title>
-    <link rel="stylesheet" href="/static/css/style.css">
+    <title>Регистрация | GamePlatform</title>
+    <link rel="stylesheet" href="/frontend/css/style.css">
 </head>
 <body>
 
+    <!-- Верхнее меню -->
     <header class="header">
         <a href="/" class="logo">GamePlatform</a>
 
@@ -17,21 +19,22 @@
             <a href="/roulette">Рулетка</a>
         </nav>
 
-        <a href="/register" class="back-button">Регистрация</a>
+        <a href="/login" class="back-button">Войти</a>
     </header>
 
+    <!-- Регистрация -->
     <main class="container">
 
         <section class="welcome">
-            <h1>С возвращением!</h1>
-            <p>Войди в свой аккаунт, чтобы продолжить игру.</p>
+            <h1>Создание аккаунта</h1>
+            <p>Присоединяйся к нашему игровому сообществу!</p>
         </section>
 
         <section class="game-panel" style="max-width: 500px; margin: 0 auto;">
 
-            <h2>Авторизация</h2>
+            <h2>Регистрация</h2>
 
-            <form action="/login" method="POST"
+            <form action="/register" method="POST"
                   style="display: flex; flex-direction: column; gap: 18px; text-align: left;">
 
                 <div>
@@ -41,7 +44,7 @@
                         id="login"
                         name="login"
                         maxlength="100"
-                        placeholder="Твой логин"
+                        placeholder="Придумай логин"
                         required
                         style="width: 100%; padding: 14px; margin-top: 8px; background: #111827; color: white; border: 1px solid #4b5563; border-radius: 8px;"
                     >
@@ -53,7 +56,20 @@
                         type="password"
                         id="password"
                         name="password"
-                        placeholder="Твой пароль"
+                        placeholder="Придумай пароль"
+                        required
+                        style="width: 100%; padding: 14px; margin-top: 8px; background: #111827; color: white; border: 1px solid #4b5563; border-radius: 8px;"
+                    >
+                </div>
+
+                <div>
+                    <label for="discord">Discord ID</label>
+                    <input
+                        type="text"
+                        id="discord"
+                        name="discord"
+                        maxlength="150"
+                        placeholder="Введи свой Discord ID"
                         required
                         style="width: 100%; padding: 14px; margin-top: 8px; background: #111827; color: white; border: 1px solid #4b5563; border-radius: 8px;"
                     >
@@ -61,15 +77,15 @@
 
                 <button type="submit" class="roulette-button"
                         style="width: 100%; margin-top: 10px;">
-                    Войти
+                    Зарегистрироваться
                 </button>
 
             </form>
 
             <p style="margin-top: 25px; color: #9ca3af;">
-                Ещё нет аккаунта?
-                <a href="/register" style="color: #fbbf24; text-decoration: none;">
-                    Зарегистрироваться
+                Уже есть аккаунт?
+                <a href="/login" style="color: #fbbf24; text-decoration: none;">
+                    Войти
                 </a>
             </p>
 
