@@ -1,0 +1,48 @@
+services:
+  # 1. База данных
+  db:
+    image: postgres:19-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123321
+      POSTGRES_DB: users_data
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./dump.sql:/docker-entrypoint-initdb.d/dump.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d users_data"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # 2. Бэкенд
+  backend:
+    build: ./backend
+    volumes:
+      - ./frontend:/frontend:ro
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: 123321
+      DB_NAME: users_data
+      DB_SSLMODE: disable
+    
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # 2. Фронтенд
+  frontend:
+    image: nginx:alpine
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
