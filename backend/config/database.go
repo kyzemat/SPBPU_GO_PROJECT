@@ -3,6 +3,7 @@ package config
 import (
 	"context"
 	"fmt"
+	"log"
 	"os"
 
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -12,9 +13,8 @@ import (
 var DB *pgxpool.Pool
 
 func ConnectDatabase() error {
-	err := godotenv.Load()
-	if err != nil {
-		return fmt.Errorf("ошибка загрузки .env: %w", err)
+	if err := godotenv.Load(); err != nil {
+		log.Println("файл .env не найден, используем переменные окружения")
 	}
 
 	connString := fmt.Sprintf(
